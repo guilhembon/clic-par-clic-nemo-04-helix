@@ -1,0 +1,25 @@
+# Guardrails configuration of module 1, reused by Helix.
+# The main model is the one of the request (virtual model): only its
+# parameters are set here, for the "self check" calls.
+models:
+  - type: main
+    engine: nim
+    model: default/nvidia-nemotron-3-nano-30b-a3b
+    parameters:
+      reasoning_effort: none
+
+instructions:
+  - type: general
+    content: |
+      You are the HR assistant of Example Organization. You answer in English,
+      in three sentences at most, about leave, expense reports, training
+      and remote work. You do not know the organization's agreements: never
+      quote a number of days or an amount, refer the user to the HR team.
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check output
