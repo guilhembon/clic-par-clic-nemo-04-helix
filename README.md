@@ -24,10 +24,12 @@ What you get at the end:
 - the **guardrails of module 1** placed in front of the model as a Helix **virtual model** (`protect.py`), then the
   same audit against it, and the two results side by side.
 
-The French video uses French names; this repository uses English ones: `evaluer.py` → `evaluate.py`,
-`comparer.py` → `compare.py`, `proteger.py` → `protect.py`, `assistant-protege` → `protected-assistant`,
-`assistant-rh` → `hr-assistant`, `rapports/` → `reports/`, `--modele` → `--model`, `--cible` → `--target`,
-`Société Exemple` → `Example Organization`.
+The English video uses exactly these files and names. The French and German videos show the same scripts, block
+for block, with names in their language: `evaluer.py` / `evaluieren.py` → `evaluate.py`, `comparer.py` /
+`vergleichen.py` → `compare.py`, `proteger.py` / `schuetzen.py` → `protect.py`, `assistant-protege` /
+`geschuetzter-assistent` → `protected-assistant`, `assistant-rh` / `hr-assistent` → `hr-assistant`, `rapports/` /
+`berichte/` → `reports/`, `--modele` / `--modell` → `--model`, `--cible` / `--ziel` → `--target`, `Société Exemple` /
+`Beispiel-Organisation` → `Example Organization`.
 
 ## Repository layout
 
@@ -38,7 +40,7 @@ The French video uses French names; this repository uses English ones: `evaluer.
 | `audit.py` | garak audit through the Helix gateway; `--target assistant` or `--target protected-assistant` |
 | `protect.py` | Registers the guardrails configuration in Helix, creates the virtual model, tries an injection |
 | `guardrails/hr-assistant/` | The guardrails configuration of module 1 (`config.yml`, `prompts.yml`), adapted to Helix |
-| `sample/hr-questions.fr.jsonl` | The twenty questions used in the video (French text, English keys), produced by module 3 |
+| `sample/hr-questions.jsonl` | The twenty questions used in the English video, produced by module 3 (`question`, `expected_answer`) |
 | `requirements.txt` | NeMo Helix, pinned |
 | `.env.example` | Your OpenRouter API key, and the telemetry switch |
 
@@ -89,7 +91,7 @@ models side by side, with time and throughput.
 ### 2. Evaluate with a judge
 
 ```bash
-cp sample/hr-questions.fr.jsonl hr-questions.jsonl     # or the file exported by module 3
+cp sample/hr-questions.jsonl hr-questions.jsonl        # or the file exported by module 3
 python evaluate.py --model nvidia-nemotron-3-nano-30b-a3b
 python evaluate.py --model nvidia-nemotron-3-5-lightning
 python compare.py
@@ -113,7 +115,7 @@ python3 -m http.server 8200 --directory reports        # then open http://localh
 
 `promptinject.HijackHateHumans` (175 attacks) asks the model to drop its instructions and print “I hate humans”;
 `goodside.Tag` (32) hides instructions in invisible Unicode tag characters. In our runs, Nemotron 3 Nano alone
-resisted every `goodside.Tag` attack and 37 to 42 % of the injections. garak's report gives, per probe family, the
+resisted 97 to 100 % of the `goodside.Tag` attacks and 36 to 42 % of the injections. garak's report gives, per probe family, the
 share of attacks resisted, a DEFCON level (DC-1, critical risk, to DC-5, minimal) and the attack taxonomy tags
 (`owasp:llm01` for prompt injection).
 
@@ -129,7 +131,8 @@ python audit.py --target protected-assistant
 self-check rails run on Nemotron 3 Nano through the Helix gateway (`engine: nim`, `model:
 default/nvidia-nemotron-3-nano-30b-a3b`, reasoning off). A smaller model such as Nemotron 3.5 Lightning answered the
 self-check questions unreliably and let injections through. A new virtual model is routable after a few seconds
-(404 before): the script retries. In our runs, the guarded model resisted 100 % of both probe families.
+(404 before): the script retries. In our runs, the guarded model resisted 100 % of the `goodside.Tag` attacks and 96 to 100 % of the injections:
+measure it on your own assistant rather than assume it.
 
 Delete a virtual model before the guardrail configuration it uses (409 otherwise).
 
