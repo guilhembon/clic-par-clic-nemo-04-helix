@@ -5,7 +5,7 @@ Click* course on the [NVIDIA NeMo](https://github.com/NVIDIA-NeMo) family. It co
 [NeMo Helix](https://pypi.org/project/nemo-helix/) and [garak](https://github.com/NVIDIA/garak), both open source
 under the Apache 2.0 license.
 
-Video: {{video}}
+Video (French; English and German versions coming): https://youtu.be/33uW10bV8uI
 
 What you get at the end:
 
